@@ -3,91 +3,102 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>503 — Service Unavailable | NginxFlix</title>
+    <title>503, service unavailable | NginxFlix</title>
+    <meta name="description" content="You have exceeded the allowed request threshold for now, or NGINX is throttling requests under its traffic policies.">
     <link rel="icon" type="image/svg+xml" href="/favicon.svg">
     <link rel="alternate icon" type="image/x-icon" href="/favicon.ico">
+    <link href="https://fonts.googleapis.com/css2?family=Chivo+Mono:wght@400;500;800&display=swap" rel="stylesheet">
     <style>
-        :root {
-            --danger: #ef4444;
-            --primary: #E50914;
-            --bg-dark: #141414;
-            --card-bg: #1f1f1f;
-            --text-light: #ffffff;
-            --text-muted: #a3a3a3;
-            --border-color: #333333;
-        }
-        * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-        body {
-            background-color: var(--bg-dark);
-            color: var(--text-light);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            min-height: 100vh;
-            padding: 24px;
-            text-align: center;
-        }
-        .error-card {
-            background: var(--card-bg);
-            border: 1px solid var(--border-color);
-            border-radius: 16px;
-            padding: 56px 40px;
-            max-width: 560px;
-            width: 100%;
-            box-shadow: 0 20px 40px rgba(0,0,0,0.6);
-        }
-        .code-badge {
-            background: rgba(239, 68, 68, 0.15);
-            color: var(--danger);
-            font-size: 1.1rem;
-            font-weight: 700;
-            padding: 6px 16px;
-            border-radius: 999px;
-            display: inline-block;
-            margin-bottom: 24px;
-            border: 1px solid rgba(239, 68, 68, 0.3);
-        }
-        h1 { font-size: 2.4rem; font-weight: 800; margin-bottom: 16px; letter-spacing: -0.5px; }
-        p { color: var(--text-muted); font-size: 1.05rem; line-height: 1.6; margin-bottom: 32px; }
-        .meta-info {
-            background: #141414;
-            border-radius: 8px;
-            padding: 14px 18px;
-            font-size: 0.85rem;
-            color: #888;
-            margin-bottom: 32px;
-            text-align: left;
-            font-family: monospace;
-            line-height: 1.5;
-        }
-        .meta-info span { color: var(--danger); }
-        .btn {
-            background-color: var(--primary);
-            color: white;
-            text-decoration: none;
-            padding: 12px 28px;
-            border-radius: 6px;
-            font-weight: 600;
-            font-size: 1rem;
-            display: inline-block;
-            transition: background 0.2s ease, transform 0.2s ease;
-            cursor: pointer;
-            border: none;
-        }
-        .btn:hover { background-color: #b80710; transform: translateY(-2px); }
+/* Hallmark · shape: Letter · genre: modern-minimal · theme: Wayfind (deal 3/3, seed live-console-nginx-streaming-77e2·e2bbfeb7·2026-12-06·r0) · redesign: full
+ * hero: Settled · nav: none · footer: none · imagery: one Hairline figure · signature: the status code as a sign on an ink plate · wayfind: platform
+ * axes: light/mono/cool · posture: committed · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V4 · weakest: E, the page must stand alone on hosts that serve only this file, so tokens are inlined */
+/* Hallmark · waive 80 · the user named Hairline in the request · the figure names the failure */
+/* Hallmark · waive 64 · the Wayfind theme file says waive 64 · Chivo Mono is the material on every glyph */
+:root {
+  color-scheme: light;
+  --space-xs: 8px; --space-sm: 12px; --space-md: 16px; --space-lg: 24px; --space-xl: 40px; --space-2xl: 64px;
+  --text-xs: 0.8125rem; --text-sm: 0.875rem; --text-md: 1rem; --text-display-s: clamp(2.25rem, 4vw + 0.5rem, 3.5rem);
+  --color-paper: oklch(95.5% 0.006 250); --color-paper-2: oklch(91% 0.009 250); --color-paper-3: oklch(99.5% 0.005 250);
+  --color-ink: oklch(16% 0.014 262); --color-ink-2: oklch(29% 0.014 262); --color-muted: oklch(47% 0.016 260);
+  --color-rule: oklch(80% 0.011 250); --color-ink-rule: oklch(34% 0.014 262);
+  --color-ink-text: oklch(96% 0.005 250); --color-ink-muted: oklch(70% 0.014 255);
+  --color-accent: oklch(51% 0.22 264); --color-accent-hover: oklch(44% 0.21 264); --color-accent-2: oklch(81% 0.16 82); --color-accent-ink: oklch(99.5% 0.003 250);
+  --font-body: "Chivo Mono", ui-monospace, monospace;
+  --rule-hair: 1px; --rule-bar: 2px; --dur-micro: 120ms;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html, body { overflow-x: clip; }
+body {
+  margin: 0; min-height: 100vh; display: grid; place-items: center; padding: var(--space-lg);
+  background: var(--color-paper); color: var(--color-ink);
+  font-family: var(--font-body); font-size: var(--text-md); line-height: 1.55; font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
+}
+:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+::selection { background: var(--color-accent-2); color: var(--color-ink); }
+html { scrollbar-color: var(--color-muted) var(--color-paper); }
+.sheet { width: 100%; max-width: 880px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); border: var(--rule-bar) solid var(--color-ink); background: var(--color-paper-3); }
+.copy { padding: var(--space-xl); display: flex; flex-direction: column; gap: var(--space-lg); }
+.code { align-self: start; display: inline-flex; gap: var(--space-sm); align-items: baseline; padding: var(--space-xs) var(--space-md); background: var(--color-ink); color: var(--color-ink-text); font-size: var(--text-sm); font-weight: 500; }
+.code b { color: var(--color-accent-2); font-weight: 800; font-size: var(--text-md); }
+h1 { margin: 0; font-size: var(--text-display-s); font-weight: 800; letter-spacing: -0.03em; line-height: 0.98; text-wrap: balance; overflow-wrap: break-word; min-width: 0; }
+p { margin: 0; color: var(--color-ink-2); font-size: var(--text-sm); text-wrap: pretty; }
+dl { margin: 0; border-top: var(--rule-bar) solid var(--color-ink); }
+dl div { display: flex; justify-content: space-between; gap: var(--space-md); padding: var(--space-xs) 0; border-bottom: var(--rule-hair) solid var(--color-rule); font-size: var(--text-xs); }
+dt { color: var(--color-muted); font-weight: 500; }
+dd { margin: 0; font-weight: 800; text-align: right; overflow-wrap: anywhere; min-width: 0; }
+.actions { display: flex; flex-wrap: wrap; gap: var(--space-xs); }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 var(--space-lg);
+  border: var(--rule-bar) solid var(--color-ink); background: transparent; color: var(--color-ink);
+  font: 800 var(--text-sm)/1 var(--font-body); text-decoration: none; cursor: pointer;
+  transition: background-color var(--dur-micro) steps(1), border-color var(--dur-micro) steps(1);
+}
+.btn:hover { background: var(--color-paper-2); }
+.btn:active { transform: translateY(1px); }
+.btn:disabled { background: var(--color-paper-2); color: var(--color-muted); border-color: var(--color-rule); cursor: not-allowed; transform: none; }
+.btn-primary { background: var(--color-accent); border-color: var(--color-accent); color: var(--color-accent-ink); }
+.btn-primary:hover { background: var(--color-accent-hover); border-color: var(--color-accent-hover); }
+.art { margin: 0; border-left: var(--rule-bar) solid var(--color-ink); display: grid; align-content: center; }
+.hl {
+  width: 100%; aspect-ratio: 5 / 4;
+  --hairline-plate: var(--color-paper-3); --hairline-hi: var(--color-ink); --hairline-edge: var(--color-ink-2);
+  --hairline-mid: var(--color-muted); --hairline-lo: var(--color-rule); --hairline-stroke: 1;
+}
+.art:has(.hl:empty) { display: none; }
+.sheet:has(.hl:empty) { grid-template-columns: minmax(0, 1fr); max-width: 560px; }
+@media (max-width: 40rem) {
+  .sheet { grid-template-columns: minmax(0, 1fr); }
+  .art { border-left: 0; border-top: var(--rule-bar) solid var(--color-ink); order: -1; }
+  .copy { padding: var(--space-lg); }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; } }
     </style>
 </head>
 <body>
-    <div class="error-card">
-        <span class="code-badge">HTTP 503 — SERVICE UNAVAILABLE</span>
-        <h1>Rate Limit or Maintenance</h1>
-        <p>You have temporarily exceeded the allowed request threshold, or NGINX is throttling requests according to traffic policies.</p>
-        <div class="meta-info">
-            &gt; Protection: NGINX Leaky Bucket Rate Limiter<br>
-            &gt; Zone: <span>limit_req zone=general_limit / api_limit</span><br>
-            &gt; Action: Connection dropped / Throttled
+    <main class="sheet">
+        <div class="copy">
+            <span class="code">HTTP <b>503</b> Service unavailable</span>
+            <h1>Rate limit or maintenance</h1>
+            <p>You have exceeded the allowed request threshold for now, or NGINX is throttling requests under its traffic policies.</p>
+            <dl>
+                <div><dt>Protection</dt><dd>NGINX leaky-bucket rate limiter</dd></div>
+                <div><dt>Zone</dt><dd>limit_req zone=general_limit / api_limit</dd></div>
+                <div><dt>Action</dt><dd>Connection dropped / throttled</dd></div>
+            </dl>
+            <div class="actions">
+                <button onclick="window.location.reload()" class="btn btn-primary">Retry in a few seconds</button>
+            </div>
         </div>
-        <button onclick="window.location.reload()" class="btn">Retry in a few seconds</button>
-    </div>
+        <figure class="art"><div class="hl" data-figure="slow"></div></figure>
+    </main>
+    <!-- Hairline figure (MIT, @lucasmarkes/hairline). Hosts that do not serve /vendor show the page without it. -->
+    <script type="module">
+        import('/vendor/hairline/hairline.js').then((h) => {
+            const el = document.querySelector('.hl');
+            h['slow'](el, { play: true, intensity: 0.6, theme: 'light', label: 'Crates riding a belt through a gate: hovering slows the clock without stopping it.' });
+        }).catch(() => {});
+    </script>
 </body>
 </html>
